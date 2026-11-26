@@ -1,46 +1,63 @@
 # Northlane
 
-Brand-led ground transportation site with a working quote and booking engine, built as a prototype
-for the Upwork post `022113085647114025640`.
+**A ground transportation site with a working quote and booking engine, not a brochure with a contact form.**
 
-## Run it
+HTML and CSS for the site, ES modules in the browser, and Node handlers that run unchanged as Vercel
+serverless functions. No dependencies and no build step.
 
-```powershell
-npm start            # http://127.0.0.1:4319
-npm test             # 226 checks: pricing, booking API, site structure, design tokens
+![The Northlane home page](docs/screenshot.png)
+
+A brand-led site for a premium transportation company: services, fleet, coverage and a three-step
+booking flow that quotes live availability, backed by a small bookings API a dispatcher can work from.
+
+## What it does
+
+- **A quote engine** with distance, fare class, extras and availability rules in one place.
+- **A three-step booking flow** with a live quote and real availability before the customer commits.
+- **A dispatcher board** that reads and updates the same bookings API.
+- **Service, fleet, about and contact pages**, with five deep-linked service sections and sample fares.
+- **A working enquiry form** that validates and posts to the API.
+- **A documented integration path**: `INTEGRATIONS.md` explains how to replace the demo engine with a
+  real booking platform.
+
+## Run it locally
+
+```bash
+npm start
 ```
 
-No dependencies and no build step. The site is plain HTML, CSS, and ES modules; the API is Node
-handlers that run unchanged as Vercel serverless functions.
+Open <http://127.0.0.1:4319>.
 
-## What is here
+## Verify
 
-| Path | What it does |
+```bash
+npm test
+```
+
+226 checks over pricing edge cases, the booking API contract, site structure and design tokens.
+
+## How it is built
+
+| Path | Purpose |
 |---|---|
-| `index.html` | Home: hero, quick quote, services, fleet, process, coverage |
-| `services.html` | Five deep-linked service sections plus sample fares |
-| `fleet.html` | Four vehicle classes and a comparison table |
+| `index.html`, `services.html`, `fleet.html` | Home, services and fleet |
 | `booking.html` | Three-step booking flow with live quote and availability |
 | `ops.html` | Dispatcher board over the bookings API |
 | `about.html`, `contact.html` | Brand story and a working enquiry form |
 | `api/*.js` | Vercel endpoints: quote, bookings, catalog, contact |
-| `lib/pricing.js` | Distance, fare, and availability rules (single source of truth) |
+| `lib/pricing.js` | Distance, fare and availability rules, the single source of truth |
 | `lib/store.js` | `/tmp` JSON store with seeded bookings and a provider seam |
-| `lib/api.js` | Framework-free handlers used by the server, the functions, and the tests |
-| `tests/run.mjs` | Verification: pricing edge cases, API contract, site integrity |
-| `INTEGRATIONS.md` | How to replace the demo engine with a booking platform |
+| `lib/api.js` | Framework-free handlers used by the server, the functions and the tests |
+| `tests/run.mjs` | Verification |
+| `INTEGRATIONS.md` | Replacing the demo engine with a booking platform |
 
-## Deploy
+## What is simulated
 
-Web-shaped for Vercel from the first commit: static files at the root, serverless functions in
-`api/`, `vercel.json` for clean URLs. `dev-server.mjs` is local-only and excluded by
-`.vercelignore`.
+The company, copy, prices, availability and reviews are illustrative. The store is a JSON file in
+`/tmp` with seeded bookings, and payment is not connected.
 
-```powershell
-node ..\.harness\deploy.mjs mobility-booking-022113085647114025640
-```
+## About this prototype
 
-## Prototype honesty
-
-The company, copy, prices, availability, and reviews are illustrative. See `DEMO.md` for the exact
-list of what is fake and why.
+Built as a working prototype for a real brief, then published as part of a portfolio. It is
+web-shaped for Vercel from the first commit: static files at the root, functions in `api/`,
+`vercel.json` for clean URLs, and the local server excluded from the upload.
